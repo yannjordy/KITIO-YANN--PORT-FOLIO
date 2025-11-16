@@ -1,0 +1,168 @@
+/* ========== ANIMATION LIVRE - CSS ========== */
+
+/* Wrapper pour toutes les sections */
+.page-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    perspective: 2500px;
+    overflow: hidden;
+}
+
+/* Chaque section devient une page */
+.book-page {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+    backface-visibility: hidden;
+    overflow-y: auto;
+}
+
+/* Page initiale (visible) */
+.book-page.active {
+    z-index: 2;
+    transform: translateX(0) rotateY(0deg);
+}
+
+/* Page en cours de flip vers la gauche */
+.book-page.flipping-out {
+    z-index: 3;
+    animation: flipOut 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+/* Page déjà flippée (cachée à gauche) */
+.book-page.flipped {
+    z-index: 1;
+    transform: translateX(-100%) rotateY(-90deg);
+    pointer-events: none;
+}
+
+/* Page en cours de flip retour (de gauche vers centre) */
+.book-page.flipping-in {
+    z-index: 3;
+    animation: flipIn 1.5s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+/* Page suivante (en attente à droite) */
+.book-page.next {
+    z-index: 1;
+    transform: translateX(0) rotateY(0deg);
+}
+
+/* Effet d'ombre pendant le flip */
+.book-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent);
+    opacity: 0;
+    transition: opacity 1.5s;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.book-page.flipping-out::before,
+.book-page.flipping-in::before {
+    opacity: 1;
+}
+
+/* Animations */
+@keyframes flipOut {
+    0% {
+        transform: translateX(0) rotateY(0deg);
+    }
+    100% {
+        transform: translateX(-100%) rotateY(-90deg);
+    }
+}
+
+@keyframes flipIn {
+    0% {
+        transform: translateX(-100%) rotateY(-90deg);
+    }
+    100% {
+        transform: translateX(0) rotateY(0deg);
+    }
+}
+
+/* Boutons de navigation optionnels */
+.book-navigation {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 1000;
+}
+
+.book-nav-btn {
+    padding: 15px 30px;
+    background: rgba(0, 212, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+.book-nav-btn:hover:not(:disabled) {
+    background: rgba(0, 212, 255, 0.4);
+    border-color: #00d4ff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.5);
+}
+
+.book-nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Indicateur de page */
+.book-page-indicator {
+    position: fixed;
+    top: 100px;
+    right: 40px;
+    color: #00d4ff;
+    font-size: 16px;
+    font-weight: 500;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .book-navigation {
+        gap: 10px;
+    }
+    
+    .book-nav-btn {
+        padding: 12px 20px;
+        font-size: 12px;
+    }
+    
+    .book-page-indicator {
+        top: 80px;
+        right: 20px;
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+}

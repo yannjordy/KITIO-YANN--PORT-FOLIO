@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets | Xender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            opacity: 0;
+            animation: fadeInDown 0.8s ease forwards;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li a {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            transition: width 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #00d4ff;
+        }
+
+        .nav-links li a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links li a.active {
+            color: #00d4ff;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 1s ease, transform 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+            transition: filter 1s ease;
+        }
+
+        .slide.active .slide-background {
+            filter: brightness(0.35);
+        }
+
+        .slide1 .slide-background {
+            background-image: url('6.jpg'); /* Remplacez par votre image */
+        }
+
+        .slide2 .slide-background {
+            background-image: url('5.jpg'); /* Remplacez par votre image */
+        }
+
+        /* Grille de projets */
+        .projects-grid {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            padding: 100px 60px 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.3s;
+        }
+
+        .slide.active .projects-grid {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .slide.active .project-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .slide.active .project-card:nth-child(1) { animation-delay: 0.4s; }
+        .slide.active .project-card:nth-child(2) { animation-delay: 0.5s; }
+        .slide.active .project-card:nth-child(3) { animation-delay: 0.6s; }
+        .slide.active .project-card:nth-child(4) { animation-delay: 0.7s; }
+        .slide.active .project-card:nth-child(5) { animation-delay: 0.8s; }
+        .slide.active .project-card:nth-child(6) { animation-delay: 0.9s; }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .project-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .project-title {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #d0d0d0;
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 5px 12px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            color: #00d4ff;
+        }
+
+        .project-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .project-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Grille de certificats - Style apropos.html */
+        .certificates-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            width: 100%;
+            padding: 120px 60px 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.3s;
+            overflow-y: auto;
+            max-height: calc(100vh - 140px);
+        }
+
+        .slide.active .certificates-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .certificate-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+            border-radius: 15px;
+            padding: 0;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide.active .certificate-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .slide.active .certificate-card:nth-child(1) { animation-delay: 0.3s; }
+        .slide.active .certificate-card:nth-child(2) { animation-delay: 0.4s; }
+        .slide.active .certificate-card:nth-child(3) { animation-delay: 0.5s; }
+        .slide.active .certificate-card:nth-child(4) { animation-delay: 0.6s; }
+        .slide.active .certificate-card:nth-child(5) { animation-delay: 0.7s; }
+        .slide.active .certificate-card:nth-child(6) { animation-delay: 0.8s; }
+        .slide.active .certificate-card:nth-child(7) { animation-delay: 0.9s; }
+        .slide.active .certificate-card:nth-child(8) { animation-delay: 1s; }
+
+        .certificate-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.25);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .certificate-image-container {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(123, 47, 247, 0.08));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .certificate-image-placeholder {
+            font-size: 50px;
+            opacity: 0.25;
+        }
+
+        .certificate-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .certificate-card:hover .certificate-image {
+            transform: scale(1.05);
+        }
+
+        .certificate-content {
+            padding: 20px;
+        }
+
+        .certificate-number {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .certificate-title {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .certificate-issuer {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #a0a0a0;
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+
+        .certificate-date {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .certificate-divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            margin: 12px 0;
+        }
+
+        .certificate-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .certificate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.35);
+        }
+
+        .certificate-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Section Header */
+        .section-header {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease 0.2s forwards;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: #00d4ff;
+            text-transform: uppercase;
+        }
+
+        .navigation-dots {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 50;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .dot:hover {
+            background: rgba(0, 212, 255, 0.5);
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: #00d4ff;
+            transform: scale(1.3);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-arrows {
+            position: fixed;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .arrow {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            pointer-events: all;
+        }
+
+        .arrow:hover {
+            background: rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+            transform: scale(1.15);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .arrow svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+            transition: fill 0.3s;
+        }
+
+        .arrow:hover svg {
+            fill: #00d4ff;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -30px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 30px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                border-left: 1px solid rgba(0, 212, 255, 0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li a {
+                font-size: 18px;
+            }
+
+            .section-header {
+                top: 90px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .section-subtitle {
+                font-size: 14px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                padding: 180px 30px 60px;
+            }
+
+            .certificates-container {
+                padding: 180px 30px 60px;
+            }
+
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .arrow {
+                width: 40px;
+                height: 40px;
+            }
+
+            .arrow svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .navigation-dots {
+                bottom: 30px;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .certificate-content {
+                padding: 25px;
+            }
+
+            .certificate-title {
+                font-size: 18px;
+            }
+
+            .certificate-number {
+                font-size: 12px;
+            }
+
+            .nav-arrows {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Xender</div>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="apropos.html">À propos</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projects.html" class="active">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="slider-container">
+        <!-- Slide 1 - Projets -->
+        <div class="slide slide1 active">
+            <div class="slide-background"></div>
+            <div class="section-header">
+                <div class="section-subtitle">Portfolio</div>
+                <h2 class="section-title">Mes Réalisations</h2>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Projet 1 -->
+                <div class="project-card">
+                    <div class="project-icon">🤖</div>
+                    <h3 class="project-title">AI Assistant Platform</h3>
+                    <p class="project-description">
+                        Plateforme d'assistant intelligent utilisant le NLP et le deep learning pour automatiser les tâches complexes.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">React</span>
+                    </div>
+                    <a href="#" class="project-btn">
+                        Voir le projet
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Projet 2 -->
+                <div class="project-card">
+                    <div class="project-icon">🌐</div>
+                    <h3 class="project-title">E-Commerce Solution</h3>
+                    <p class="project-description">
+                        Solution e-commerce complète avec système de paiement sécurisé et gestion avancée des stocks.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Vue.js</span>
+                    </div>
+                    <a href="#" class="project-btn">
+                        Voir le projet
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Projet 3 -->
+                <div class="project-card">
+                    <div class="project-icon">📊</div>
+                    <h3 class="project-title">Data Analytics Dashboard</h3>
+                    <p class="project-description">
+                        Dashboard interactif pour visualiser et analyser des données complexes en temps réel.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">D3.js</span>
+                        <span class="tag">PostgreSQL</span>
+                    </div>
+                    <a href="#" class="project-btn">
+                        Voir le projet
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Projet 4 -->
+                <div class="project-card">
+                    <div class="project-icon">🔒</div>
+                    <h3 class="project-title">Security Audit Tool</h3>
+                    <p class="project-description">
+                        Outil d'audit de sécurité automatisé pour détecter les vulnérabilités des applications web.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Security</span>
+                        <span class="tag">Docker</span>
+                    </div>
+                    <a href="#" class="project-btn">
+                        Voir le projet
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Projet 5 -->
+                <div class="project-card">
+                    <div class="project-icon">📱</div>
+                    <h3 class="project-title">Mobile App Framework</h3>
+                    <p class="project-description">
+                        Framework cross-platform pour développer des applications mobiles performantes et élégantes.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                    <a href="#" class="project-btn">
+                        Voir le projet
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Projet 6 -->
+                <div class="project-card">
+                    <div class="project-icon">☁️</div>
+                    <h3 class="project-title">Cloud Infrastructure</h3>
+                    <p class="project-description">
+                        Architecture cloud scalable pour applications haute disponibilité avec CI/CD automatisé.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">AWS</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Terraform</span>
+                    </div>
+                    <a href="#" class="project-btn">
+                        Voir le projet
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 - Certificats -->
+        <div class="slide slide2">
+            <div class="slide-background"></div>
+            <div class="section-header">
+                <div class="section-subtitle">Accréditations</div>
+                <h2 class="section-title">Mes Certifications</h2>
+            </div>
+            
+            <div class="certificates-container">
+                <div class="certificates-grid">
+                    <!-- Certificat 1 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert1.jpg" alt="AWS Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">🎓</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">I. Architectura</div>
+                            <h3 class="certificate-title">AWS Certified Solutions Architect</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">Amazon Web Services</p>
+                            <p class="certificate-date">Décembre MMXXIV</p>
+                            <a href="cert1.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Certificat 2 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert2.jpg" alt="TensorFlow Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">🏆</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">II. Intelligentia</div>
+                            <h3 class="certificate-title">TensorFlow Developer Certificate</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">Google</p>
+                            <p class="certificate-date">Novembre MMXXIV</p>
+                            <a href="cert2.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Certificat 3 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert3.jpg" alt="Kubernetes Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">⚡</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">III. Orchestratio</div>
+                            <h3 class="certificate-title">Certified Kubernetes Administrator</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">Cloud Native Computing Foundation</p>
+                            <p class="certificate-date">Octobre MMXXIV</p>
+                            <a href="cert3.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Certificat 4 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert4.jpg" alt="CEH Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">🔐</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">IV. Securitas</div>
+                            <h3 class="certificate-title">Certified Ethical Hacker</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">EC-Council</p>
+                            <p class="certificate-date">Septembre MMXXIV</p>
+                            <a href="cert4.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Certificat 5 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert5.jpg" alt="Meta Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">💻</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">V. Fullstackus</div>
+                            <h3 class="certificate-title">Full Stack Web Developer</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">Meta (Facebook)</p>
+                            <p class="certificate-date">Août MMXXIV</p>
+                            <a href="cert5.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Certificat 6 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert6.jpg" alt="IBM Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">📊</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">VI. Scientia Data</div>
+                            <h3 class="certificate-title">Data Science Professional</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">IBM</p>
+                            <p class="certificate-date">Juillet MMXXIV</p>
+                            <a href="cert6.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Certificat 7 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert7.jpg" alt="Azure Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">☁️</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">VII. Nubis</div>
+                            <h3 class="certificate-title">Microsoft Azure Administrator</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">Microsoft</p>
+                            <p class="certificate-date">Juin MMXXIV</p>
+                            <a href="cert7.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Certificat 8 -->
+                    <div class="certificate-card">
+                        <div class="certificate-image-container">
+                            <!-- Remplacez par: <img src="cert8.jpg" alt="DevOps Certificate" class="certificate-image"> -->
+                            <div class="certificate-image-placeholder">⚙️</div>
+                        </div>
+                        <div class="certificate-content">
+                            <div class="certificate-number">VIII. DevOps</div>
+                            <h3 class="certificate-title">DevOps Engineer Professional</h3>
+                            <div class="certificate-divider"></div>
+                            <p class="certificate-issuer">Linux Foundation</p>
+                            <p class="certificate-date">Mai MMXXIV</p>
+                            <a href="cert8.pdf" class="certificate-btn" download>
+                                Télécharger
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="nav-arrows">
+        <div class="arrow arrow-left" onclick="previousSlide()">
+            <svg viewBox="0 0 24 24">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+        </div>
+        <div class="arrow arrow-right" onclick="nextSlide()">
+            <svg viewBox="0 0 24 24">
+                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="navigation-dots">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+    </div>
+
+    <script>
+        // Menu hamburger - Même code que apropos.html
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Fermer le menu en cliquant sur un lien
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Fermer le menu en cliquant en dehors
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Limiter l'index
+            if (index >= totalSlides) index = 0;
+            if (index < 0) index = totalSlides - 1;
+            
+            currentSlide = index;
+
+            // Mettre à jour les slides
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+
+            // Mettre à jour les dots
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Navigation au clavier
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Gestion du swipe sur mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) previousSlide();
+        }
+    </script>
+</body>
+</html>

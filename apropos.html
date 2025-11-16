@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos | Xender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            opacity: 0;
+            animation: fadeInDown 0.8s ease forwards;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li a {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            transition: width 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: #00d4ff;
+        }
+
+        .nav-links li a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links li a.active {
+            color: #00d4ff;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 1s ease, transform 1s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .slide1, .slide3 {
+            justify-content: flex-start;
+        }
+        
+        .slide2 {
+            justify-content: flex-end;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+            transition: filter 1s ease;
+        }
+
+        .slide.active .slide-background {
+            filter: brightness(0.4);
+        }
+
+        .slide1 .slide-background {
+            background-image: url('1.jpg');
+        }
+
+        .slide2 .slide-background {
+            background-image: url('2.jpg');
+        }
+
+        .slide3 .slide-background {
+            background-image: url('3.jpg');
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            padding: 50px;
+            text-align: left;
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .slide1 .slide-content,
+        .slide3 .slide-content {
+            margin-left: 80px;
+            margin-right: auto;
+        }
+        
+        .slide2 .slide-content {
+            margin-left: auto;
+            margin-right: 80px;
+        }
+
+        .slide.active .slide-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .slide-number {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: #00d4ff;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease 0.5s;
+        }
+
+        .slide.active .slide-number {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-title {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease 0.6s;
+        }
+
+        .slide.active .slide-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-text {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #d0d0d0;
+            font-weight: 400;
+            margin-bottom: 35px;
+            text-align: justify;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease 0.8s;
+        }
+
+        .slide.active .slide-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-quote {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: #00d4ff;
+            border-left: 3px solid #00d4ff;
+            padding-left: 25px;
+            margin: 30px 0 0 0;
+            text-align: left;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.6s ease 1s;
+        }
+
+        .slide.active .slide-quote {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .navigation-dots {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 50;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .dot:hover {
+            background: rgba(0, 212, 255, 0.5);
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: #00d4ff;
+            transform: scale(1.3);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-arrows {
+            position: fixed;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .arrow {
+            width: 50px;
+            height: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            pointer-events: all;
+        }
+
+        .arrow:hover {
+            background: rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+            transform: scale(1.15);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .arrow svg {
+            width: 20px;
+            height: 20px;
+            fill: #fff;
+            transition: fill 0.3s;
+        }
+
+        .arrow:hover svg {
+            fill: #00d4ff;
+        }
+
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            margin: 25px 0;
+            opacity: 0;
+            transition: all 0.6s ease 0.7s;
+        }
+
+        .slide.active .divider {
+            opacity: 1;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 30px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                border-left: 1px solid rgba(0, 212, 255, 0.2);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li a {
+                font-size: 18px;
+            }
+
+            .slide-content {
+                padding: 30px;
+                margin: 0 20px !important;
+                max-width: calc(100% - 40px);
+            }
+
+            .slide-title {
+                font-size: 32px;
+            }
+
+            .slide-text {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            .slide-quote {
+                font-size: 15px;
+            }
+
+            .arrow {
+                width: 40px;
+                height: 40px;
+            }
+
+            .arrow svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .navigation-dots {
+                bottom: 30px;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-content {
+                padding: 25px;
+            }
+
+            .slide-title {
+                font-size: 28px;
+            }
+
+            .slide-number {
+                font-size: 14px;
+            }
+
+            .nav-arrows {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Xender</div>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="apropos.html" class="active">À propos</a></li>
+            <li><a href="competences.html">Compétences</a></li>
+            <li><a href="projects.html">Projets</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="slider-container">
+        <!-- Slide 1 -->
+        <div class="slide slide1 active">
+            <div class="slide-background"></div>
+            <div class="slide-content">
+                <div class="slide-number">I. Principium</div>
+                <h2 class="slide-title">La Naissance d'une Vision</h2>
+                <div class="divider"></div>
+                <p class="slide-text">
+                    Tel un architecte de l'Antiquité romaine contemplant les fondations d'un empire naissant, je trace les contours d'un monde numérique où l'art rencontre la technologie. Chaque ligne de code devient une pierre précieuse dans l'édifice de l'innovation, chaque algorithme une colonne soutenant la voûte de l'intelligence artificielle.
+                </p>
+                <div class="slide-quote">
+                    "Ars longa, vita brevis" - L'art est long, la vie est courte
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide slide2">
+            <div class="slide-background"></div>
+            <div class="slide-content">
+                <div class="slide-number">II. Sapientia</div>
+                <h2 class="slide-title">L'Ascension vers l'Excellence</h2>
+                <div class="divider"></div>
+                <p class="slide-text">
+                    À l'image des philosophes stoïciens qui sculptaient leur sagesse dans le marbre de la pensée, je façonne des solutions digitales alliant robustesse et élégance. Ma quête perpétuelle de perfection m'amène à explorer les frontières de l'intelligence artificielle, transformant la complexité en symphonie harmonieuse.
+                </p>
+                <div class="slide-quote">
+                    "Per aspera ad astra" - Par les difficultés jusqu'aux étoiles
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide slide3">
+            <div class="slide-background"></div>
+            <div class="slide-content">
+                <div class="slide-number">III. Imperium</div>
+                <h2 class="slide-title">L'Empire du Futur Digital</h2>
+                <div class="divider"></div>
+                <p class="slide-text">
+                    Dans la tradition des grands bâtisseurs romains qui érigèrent des monuments éternels, je construis des écosystèmes technologiques destinés à traverser le temps. Chaque projet est une conquête, chaque défi une opportunité d'étendre les frontières de l'innovation. Mon héritage sera gravé dans les algorithmes qui façonneront demain.
+                </p>
+                <div class="slide-quote">
+                    "Veni, vidi, vici" - Je suis venu, j'ai vu, j'ai vaincu
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="nav-arrows">
+        <div class="arrow arrow-left" onclick="previousSlide()">
+            <svg viewBox="0 0 24 24">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+        </div>
+        <div class="arrow arrow-right" onclick="nextSlide()">
+            <svg viewBox="0 0 24 24">
+                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="navigation-dots">
+        <div class="dot active" onclick="goToSlide(0)"></div>
+        <div class="dot" onclick="goToSlide(1)"></div>
+        <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+
+    <script>
+        // Menu hamburger
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Fermer le menu en cliquant sur un lien
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Fermer le menu en cliquant en dehors
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Limiter l'index
+            if (index >= totalSlides) index = 0;
+            if (index < 0) index = totalSlides - 1;
+            
+            currentSlide = index;
+
+            // Mettre à jour les slides
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+
+            // Mettre à jour les dots
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // Navigation au clavier
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+
+        // Gestion du swipe sur mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) previousSlide();
+        }
+    </script>
+</body>
+</html>
